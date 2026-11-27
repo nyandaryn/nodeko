@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nodeko — your servers, drawn as a tech tree</title>
+  <meta name="description" content="Self-hosted monitoring for your servers and the services running on them, drawn as a tech tree. End-to-end encrypted agents, uptime checks, Telegram alerts and an MCP server for your AI agent." />
+  <meta name="theme-color" content="#080b11" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="nodeko" />
+  <meta property="og:title" content="nodeko — your servers, drawn as a tech tree" />
+  <meta property="og:description" content="Self-hosted monitoring for servers and services: systemd, Docker, pm2, uptime checks, Telegram alerts and an MCP server for your AI agent." />
+  <meta property="og:url" content="https://nyandaryn.github.io/nodeko/" />
+  <meta property="og:image" content="https://nyandaryn.github.io/nodeko/img/og.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://nyandaryn.github.io/nodeko/" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="img/mascot.webp" />
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="logo" viewBox="0 0 32 32">
+        <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#161c27" stroke="rgba(160,190,255,.18)" />
+        <path d="M16 11v3.5M16 14.5H9.5V19M16 14.5h6.5V19" fill="none" stroke="#3f8cf0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="16" cy="9" r="2.9" fill="#3f8cf0" />
+        <circle cx="9.5" cy="21.6" r="2.7" fill="#22c02e" />
+        <circle cx="22.5" cy="21.6" r="2.7" fill="#fab219" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></g></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></g></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M17 6l3 3M15 8l2 2"/></g></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 8v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2a2 2 0 0 1 0-4V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></g></symbol>
+      <symbol id="i-finger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 11v4a6 6 0 0 1-1 3.3M8 12a4 4 0 0 1 8 0v2c0 2-.4 4-1.2 5.6M5.5 15.5C5.2 14.4 5 13.2 5 12a7 7 0 0 1 12-4.9M19 12v1"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></g></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#top" aria-label="nodeko home">
+        <svg width="30" height="30" aria-hidden="true"><use href="#logo" /></svg>
+        <span>node<b>ko</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#agents">AI agents</a>
+        <a href="#notes">Knowledge base</a>
+        <a href="#security">Security</a>
+        <a href="#start">Quick start</a>
+      </nav>
+      <a class="btn btn--ghost btn--sm" href="https://github.com/nyandaryn/nodeko">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-github" /></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <a class="pill" href="#notes">
+            <span class="pill__tag">new</span>
+            A knowledge base for your infrastructure
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <h1 class="hero__title">
+            Your servers,<br />drawn as a <span class="hl">tech&nbsp;tree</span>.
+          </h1>
+          <p class="hero__lead">
+            nodeko is self-hosted monitoring for your servers <em>and the services running on them</em> —
+            systemd, Docker, pm2. One small hub, read-only agents, end-to-end encryption, and an MCP server so
+            your AI agent can keep watch too.
+          </p>
+
+          <div class="install" data-tabs>
+            <div class="install__tabs" role="tablist" aria-label="Install">
+              <button role="tab" aria-selected="true" data-tab="hub">Hub</button>
+              <button role="tab" aria-selected="false" data-tab="agent">Agent</button>
+              <button role="tab" aria-selected="false" data-tab="mcp">AI agent</button>
+            </div>
+            <div class="install__body">
+              <div class="cmd" data-panel="hub">
+                <code><span class="p">$</span> git clone https://github.com/nyandaryn/nodeko.git &amp;&amp; cd nodeko &amp;&amp; bun install &amp;&amp; bun run build</code>
+                <button class="copy" type="button" aria-label="Copy command" data-copy="git clone https://github.com/nyandaryn/nodeko.git && cd nodeko && bun install && bun run build"><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+              </div>
+              <div class="cmd" data-panel="agent" hidden>
+                <code><span class="p">$</span> curl -fsSL https://nodeko.example.com/install/agent.sh | sh -s -- --server web-1 --token ne_…</code>
+                <button class="copy" type="button" aria-label="Copy command" data-copy="curl -fsSL https://nodeko.example.com/install/agent.sh | sh -s -- --server web-1 --token ne_…"><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+              </div>
+              <div class="cmd" data-panel="mcp" hidden>
+                <code><span class="p">$</span> claude mcp add --transport http nodeko https://nodeko.example.com/mcp --header "Authorization: Bearer nk_…"</code>
+                <button class="copy" type="button" aria-label="Copy command" data-copy='claude mcp add --transport http nodeko https://nodeko.example.com/mcp --header "Authorization: Bearer nk_…"'><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="hero__meta">Linux + systemd · Bun ≥ 1.4 · agents for x64 and arm64 · MIT</p>
+        </div>
+
+        <figure class="hero__mascot" aria-hidden="true">
+          <img src="img/mascot.webp" width="581" height="1000" alt="" />
+        </figure>
+      </div>
+
+      <!-- live tree demo -->
+      <div class="wrap">
+        <div class="stagebox" id="demo">
+          <div class="appbar">
+            <span class="appbar__brand"><svg width="20" height="20"><use href="#logo" /></svg><span>node<b>ko</b></span></span>
+            <span class="appbar__tab is-on">Tree</span>
+            <span class="appbar__tab">Events</span>
+            <span class="appbar__tab appbar__tab--x">Notes</span>
+            <span class="appbar__spacer"></span>
+            <span class="appbar__pill appbar__pill--online"><i class="dot ok"></i>1/1 online</span>
+            <span class="appbar__pill" id="demo-problems"><i class="dot ok"></i>all good</span>
+          </div>
+          <div class="stage" id="stage" role="img" aria-label="Animated example: a server with grouped services; notify-worker goes down, an alert is sent, then it recovers."></div>
+          <div class="toast" id="toast" aria-hidden="true">
+            <div class="toast__head"><span class="toast__bot">nodeko bot</span><span class="toast__time">now</span></div>
+            <div class="toast__body" id="toast-body"></div>
+          </div>
+        </div>
+        <p class="stagecap">A live re-enactment. In the real thing you pan, zoom and click any node for charts, logs and events.</p>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers wrap" aria-label="At a glance">
+      <div class="num reveal"><b>10<small>s</small></b><span>between snapshots from every server</span></div>
+      <div class="num reveal"><b>400<small>d</small></b><span>of metric history, rolled up automatically</span></div>
+      <div class="num reveal"><b>17</b><span>MCP tools: read everything, configure the rest</span></div>
+      <div class="num reveal"><b>0</b><span>third-party assets in the UI, strict CSP</span></div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="why wrap">
+      <p class="why__text reveal">
+        <span class="mute">Uptime Kuma tells you a URL is down. Beszel tells you a box is hot.</span>
+        Neither tells you <em>which systemd unit on which server</em> just crashed, what version it was running,
+        or what it printed before dying. nodeko puts all of that on one canvas —
+        <span class="mute">and deliberately does nothing else.</span>
+      </p>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="sec" id="features">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow"><i class="dot ok"></i>Features</p>
+          <h2>Everything a small fleet needs. <span class="mute">Nothing it doesn't.</span></h2>
+        </header>
+
+        <div class="bento">
+          <article class="card card--tree reveal">
+            <div class="card__txt">
+              <h3>The tech tree is the home page</h3>
+              <p>Every server is a root, every service hangs off it, each node shows its health at a glance.
+                Groups come from name prefixes — <code>shop-api</code>, <code>shop-web</code> → <code>shop</code> — or are set by hand.
+                Pan, zoom, minimap, <kbd>Ctrl</kbd> <kbd>K</kbd> search, “problems only”.</p>
+            </div>
+            <div class="card__shot"><img src="img/tree.webp" width="1600" height="1000" loading="lazy" alt="The nodeko tech tree: servers with grouped services, one group highlighted as a problem" /></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>Discovery, zero config</h3>
+            <p>The agent finds services on its own and reports state, uptime, restarts, CPU/RAM, ports, version, git commit, runtime and command.</p>
+            <ul class="chips">
+              <li>systemd</li><li>systemd --user</li><li>Docker</li><li>pm2</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>Uptime checks</h3>
+            <p>HTTP(S) with status codes, keywords and TLS expiry; TCP. Run from the hub <em>or from inside any server</em>, so <code>http://127.0.0.1:…</code> just works.</p>
+            <div class="beats" data-beats aria-hidden="true"></div>
+            <div class="beats__meta"><span>shop-api /health</span><span>99.94% · 38 ms</span></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>Host metrics</h3>
+            <p>CPU, load, RAM, swap, every real filesystem, disk I/O, network, internet latency.</p>
+            <svg class="spark" data-spark viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <p class="small">raw 48 h → 1-min for 30 d → 15-min for 400 d. All configurable.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Errors, caught</h3>
+            <p>New journal lines that look like errors are collected per service, with an hourly histogram.</p>
+            <div class="hist" data-hist aria-hidden="true"></div>
+            <pre class="logline"><span class="t">03:12</span> <span class="e">ECONNREFUSED 127.0.0.1:6379</span></pre>
+          </article>
+
+          <article class="card reveal">
+            <h3>Statuses that mean something</h3>
+            <p>Crash loops, failed jobs, disabled-but-stopped and missing units are told apart. Down alerts are debounced, so a quick restart doesn't page you.</p>
+            <ul class="statuses">
+              <li><i class="dot ok"></i>ok</li><li><i class="dot warn"></i>warn</li><li><i class="dot down"></i>down</li>
+              <li><i class="dot idle"></i>stopped</li><li><i class="dot unk"></i>unknown</li><li><i class="dot pend"></i>pending</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>Telegram alerts</h3>
+            <p>Server offline, service down, check failed, CPU/RAM/disk thresholds, recovery, expiring certificates. Each kind can be switched off.</p>
+            <div class="tg" aria-hidden="true">
+              <div class="tg__msg"><i class="dot down"></i><b>atlas · disk /</b> 91% used</div>
+              <div class="tg__msg"><i class="dot warn"></i><b>blog.example.com</b> certificate expires in 6 days</div>
+              <div class="tg__msg"><i class="dot ok"></i><b>shop-worker</b> is back after 2 min</div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <h3>One small box</h3>
+            <p>The hub is a single Bun process with embedded SQLite. The agent is one self-contained binary running as an unprivileged systemd user unit.</p>
+            <div class="stack" aria-hidden="true"><span>Bun</span><span>SQLite</span><span>React 19</span><span>uPlot</span></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>A UI you'll keep open</h3>
+            <p>Dark and light themes, responsive down to phone width, fast charts. Service pages show uptime, resources, checks, version and the last errors.</p>
+            <p class="small card__note">The web UI speaks Russian for now — the API, MCP and docs are in English. Translations welcome.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREENS ============ -->
+    <section class="sec sec--tight" aria-label="Screenshots">
+      <div class="wrap">
+        <div class="shots reveal" data-shots>
+          <div class="shots__tabs" role="tablist" aria-label="Screenshots">
+            <button role="tab" aria-selected="true" data-shot="tree">Tree</button>
+            <button role="tab" aria-selected="false" data-shot="service">Service</button>
+            <button role="tab" aria-selected="false" data-shot="server">Server</button>
+            <button role="tab" aria-selected="false" data-shot="checks">Checks</button>
+          </div>
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span>nodeko.example.com</span></div>
+            <div class="browser__view">
+              <img data-shot-img="tree" src="img/tree.webp" width="1600" height="1000" loading="lazy" alt="Tech tree: servers are roots, services hang off them, grouped automatically" />
+              <img data-shot-img="service" src="img/service.webp" width="1600" height="1000" loading="lazy" alt="Service details: uptime, resources, checks, version and commit" hidden />
+              <img data-shot-img="server" src="img/server.webp" width="1600" height="1000" loading="lazy" alt="Server history: CPU, memory, disks, network, latency" hidden />
+              <img data-shot-img="checks" src="img/checks.webp" width="1600" height="1000" loading="lazy" alt="HTTP and TCP checks with heartbeat bars, uptime and latency" hidden />
+            </div>
+          </div>
+          <p class="shots__cap" data-shot-cap>Servers are roots, services hang off them, grouped automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI AGENTS ============ -->
+    <section class="sec" id="agents">
+      <div class="wrap split">
+        <div class="split__txt reveal">
+          <p class="eyebrow"><i class="dot pend"></i>Built for AI agents</p>
+          <h2>Your AI agent is a first-class user.</h2>
+          <p class="lead">A full REST API and an MCP server, so an agent can read everything — overview, metrics, logs, events —
+            <em>and</em> configure nodeko itself: rename and group services, add checks, tune thresholds. Every change lands in the
+            event log under the token's name.</p>
+          <ul class="tools" aria-label="MCP tools">
+            <li>overview</li><li>server</li><li>service</li><li>metrics</li><li>events</li><li>logs</li>
+            <li>settings</li><li>update_services</li><li>update_server</li><li>add_server</li><li>upsert_check</li>
+            <li>delete_check</li><li>update_settings</li><li>notes</li><li>note</li><li>write_note</li><li>delete_note</li>
+          </ul>
+          <p class="small">Any MCP client with Streamable HTTP works. Agent-oriented REST docs are served at <code>GET /api/v1/docs</code>; tokens are scoped <code>read</code> or <code>admin</code>.</p>
+        </div>
+
+        <div class="term reveal" aria-label="Example session with an AI agent">
+          <div class="term__bar"><i></i><i></i><i></i><span>~ — claude</span></div>
+<pre class="term__body"><span class="c-mute">$</span> claude mcp add --transport http nodeko \
+    https://nodeko.example.com/mcp \
+    --header "Authorization: Bearer nk_…"
+<span class="c-ok">✓</span> <span class="c-mute">Added HTTP MCP server nodeko</span>
+
+<span class="c-acc">&gt;</span> anything broken tonight?
+
+<span class="c-ok">●</span> nodeko_overview<span class="c-mute">(issuesOnly: true)</span>
+  <span class="c-mute">⎿</span> <span class="c-down">1 problem</span> <span class="c-mute">·</span> atlas/notify-worker <span class="c-mute">·</span> <span class="c-down">down</span>
+<span class="c-ok">●</span> nodeko_logs<span class="c-mute">(server: "atlas", name: "notify-worker")</span>
+  <span class="c-mute">⎿</span> 14 errors in the last hour
+<span class="c-ok">●</span> nodeko_note<span class="c-mute">(id: "notify")</span>
+
+notify-worker on <b>atlas</b> is crash-looping: 4 restarts in
+10 minutes, last error <span class="c-warn">ECONNREFUSED 127.0.0.1:6379</span>.
+The <span class="c-acc">notify</span> note says it needs redis on the same box,
+and <b>redis.service</b> is stopped. Want me to start it?<span class="caret"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KNOWLEDGE BASE ============ -->
+    <section class="sec" id="notes">
+      <div class="wrap split split--rev">
+        <div class="split__txt reveal">
+          <p class="eyebrow"><i class="dot warn"></i>Knowledge base</p>
+          <h2>“How is this deployed?” <span class="mute">Answered in one place.</span></h2>
+          <p class="lead">Markdown notes about servers, projects and procedures — where a project lives, how to deploy and roll back,
+            the gotchas — linked to servers and services and shown right next to them.</p>
+          <ul class="ticks">
+            <li><b>Agents find them.</b> The table of contents ships in the MCP instructions; <code>nodeko_server</code> and <code>nodeko_service</code> include <code>linkedNotes</code>.</li>
+            <li><b>Small, safe edits.</b> Exact-match <code>edits</code> with an optimistic <code>baseRev</code>, so two agents can't silently overwrite each other.</li>
+            <li><b>Every change is versioned.</b> History, older versions, <code>[[id]]</code> links between notes.</li>
+            <li><b>No secrets, by construction.</b> Text that looks like a key, token or password is refused — write <em>where</em> it's kept instead.</li>
+          </ul>
+        </div>
+
+        <div class="note reveal">
+          <div class="note__head"><svg width="16" height="16"><use href="#i-note" /></svg> notes/shop.md</div>
+<pre class="note__body"><span class="c-mute">---</span>
+<span class="c-acc">id</span>: shop
+<span class="c-acc">kind</span>: project
+<span class="c-acc">title</span>: <span class="c-str">"Shop — deploy"</span>
+<span class="c-acc">tags</span>: [<span class="c-str">"bun"</span>]
+<span class="c-acc">servers</span>: [<span class="c-str">"atlas"</span>]
+<span class="c-acc">services</span>: [<span class="c-str">"atlas/shop-api"</span>, <span class="c-str">"atlas/shop-web"</span>]
+<span class="c-mute">---</span>
+<span class="c-h"># Shop</span>
+Lives in <span class="c-code">/home/deploy/shop</span>, behind caddy.
+Deploy: <span class="c-code">bun run deploy</span> from the repo.
+Roll back: <span class="c-code">git checkout &lt;tag&gt;</span>, same command.
+Proxy config: see <span class="c-acc">[[caddy]]</span>.</pre>
+          <div class="refuse">
+            <div class="refuse__row"><span class="c-mute">nodeko_write_note</span><span class="c-mute">(id: "shop", edits: […])</span></div>
+            <div class="refuse__row refuse__err"><span class="x">✕</span> refused: this looks like a password in a URL.<br /><span class="c-mute">Write where the secret is kept instead.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="sec" id="how">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow"><i class="dot pend"></i>How it works</p>
+          <h2>Agents push. The hub remembers. <span class="mute">You (and your agent) look.</span></h2>
+        </header>
+
+        <div class="flow reveal" aria-label="Architecture: agents on your servers send encrypted snapshots to the hub, which serves the web UI, REST API, MCP and Telegram alerts">
+          <div class="flow__col">
+            <div class="fnode"><svg width="18" height="18"><use href="#i-server" /></svg><div><b>nodeko-agent</b><span>systemd · docker · pm2</span></div></div>
+            <div class="fnode"><svg width="18" height="18"><use href="#i-server" /></svg><div><b>nodeko-agent</b><span>journal · ports · versions</span></div></div>
+            <div class="fnode"><svg width="18" height="18"><use href="#i-server" /></svg><div><b>nodeko-agent</b><span>every 10 seconds</span></div></div>
+          </div>
+          <div class="flow__wire flow__wire--in" aria-hidden="true"><span class="flow__label"><svg width="13" height="13"><use href="#i-lock" /></svg> WebSocket + E2E</span><i></i><i></i><i></i></div>
+          <div class="flow__hub">
+            <div class="hubcard">
+              <svg width="38" height="38"><use href="#logo" /></svg>
+              <b>nodeko hub</b>
+              <span>Bun · SQLite</span>
+              <ul><li>statuses</li><li>checks</li><li>rollups</li><li>alerts</li></ul>
+            </div>
+          </div>
+          <div class="flow__wire flow__wire--out" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="flow__col flow__col--out">
+            <div class="fnode fnode--sm"><b>Web UI</b><span>tree, charts, notes</span></div>
+            <div class="fnode fnode--sm"><b>REST API</b><span>/api/v1</span></div>
+            <div class="fnode fnode--sm fnode--acc"><b>MCP</b><span>for your AI agent</span></div>
+            <div class="fnode fnode--sm"><b>Telegram</b><span>alerts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECURITY ============ -->
+    <section class="sec" id="security">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow"><i class="dot down"></i>Security</p>
+          <h2>Meant to face the internet. <span class="mute">Built like it.</span></h2>
+          <p class="lead">The agent ↔ hub link doesn't rely on TLS alone. A compromised proxy or TLS terminator in between can
+            neither read the data nor impersonate the hub.</p>
+        </header>
+
+        <ol class="handshake reveal" aria-label="Secure channel">
+          <li><b>Ed25519</b><span>both sides sign the handshake</span></li>
+          <li><b>X25519</b><span>ephemeral keys, forward secrecy</span></li>
+          <li><b>HKDF</b><span>session keys derived</span></li>
+          <li><b>AES-256-GCM</b><span>strict frame counter — replay, reorder or drop kills the link</span></li>
+        </ol>
+
+        <div class="secgrid">
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-key" /></svg><h3>Pinned hub key</h3><p>The agent pins the hub's public key at install time.</p></div>
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-ticket" /></svg><h3>One-time enrollment</h3><p>Tokens live 24 hours. After that an agent is identified only by its own key.</p></div>
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-eye" /></svg><h3>Read-only agent</h3><p>It never executes anything from the hub — only declarative config. Everything it sends is treated as untrusted and sanitised.</p></div>
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-finger" /></svg><h3>Passkeys</h3><p>Password login with argon2id and rate limits, plus WebAuthn. <code>__Host-</code> cookies, SameSite=Strict, Origin checks.</p></div>
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-shield" /></svg><h3>Scoped, hashed tokens</h3><p><code>read</code> or <code>admin</code>. Tokens, passkeys and sessions are managed from a logged-in browser only.</p></div>
+          <div class="sc reveal"><svg width="20" height="20"><use href="#i-home" /></svg><h3>Localhost by default</h3><p>The hub listens on <code>127.0.0.1</code>. Put it behind Caddy, nginx or a Cloudflare Tunnel.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK START ============ -->
+    <section class="sec" id="start">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow"><i class="dot ok"></i>Quick start</p>
+          <h2>Three steps. <span class="mute">About ten minutes.</span></h2>
+        </header>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step__n">1</div>
+            <div class="step__main">
+              <h3>Run the hub</h3>
+              <p>On any small Linux box with systemd and <a href="https://bun.sh">Bun</a> ≥ 1.4, behind a reverse proxy with WebSocket support pointing at <code>127.0.0.1:4170</code>.</p>
+              <div class="code">
+                <button class="copy" type="button" aria-label="Copy commands" data-copy-from="code-hub"><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+<pre id="code-hub">git clone https://github.com/nyandaryn/nodeko.git ~/nodeko &amp;&amp; cd ~/nodeko
+bun install
+bun run build
+
+mkdir -p ~/.config/nodeko ~/.config/systemd/user
+cp deploy/hub/hub.env.example ~/.config/nodeko/hub.env   <span class="c-mute"># set NODEKO_PUBLIC_URL</span>
+cp deploy/hub/nodeko-hub.service ~/.config/systemd/user/
+systemctl --user daemon-reload &amp;&amp; systemctl --user enable --now nodeko-hub
+loginctl enable-linger "$USER"
+
+bun run admin user:create admin --generate               <span class="c-mute"># prints the password</span></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step__n">2</div>
+            <div class="step__main">
+              <h3>Add your servers</h3>
+              <p>In the UI: <b>Settings → Servers → Add server</b>. You get a one-line command with a one-time token. The script verifies the binary's SHA-256, pins the hub key and installs a systemd unit.</p>
+              <div class="code">
+                <button class="copy" type="button" aria-label="Copy command" data-copy-from="code-agent"><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+<pre id="code-agent">curl -fsSL https://nodeko.example.com/install/agent.sh | sh -s -- --server web-1 --token ne_…</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step__n">3</div>
+            <div class="step__main">
+              <h3>Hand it to your AI agent</h3>
+              <p>Create an <code>admin</code> token under <b>Settings → API &amp; AI agent</b>, then connect any MCP client.</p>
+              <div class="code">
+                <button class="copy" type="button" aria-label="Copy command" data-copy-from="code-mcp"><svg width="16" height="16"><use href="#i-copy" /></svg></button>
+<pre id="code-mcp">claude mcp add --transport http nodeko https://nodeko.example.com/mcp \
+  --header "Authorization: Bearer nk_…"</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="more reveal"><a href="https://github.com/nyandaryn/nodeko#readme">Configuration, admin CLI and development docs in the README <svg width="14" height="14"><use href="#i-arrow" /></svg></a></p>
+      </div>
+    </section>
+
+    <!-- ============ OUTRO ============ -->
+    <section class="outro" aria-label="Get started">
+      <div class="outro__img" aria-hidden="true"><img src="img/banner.webp" width="1280" height="640" loading="lazy" alt="" /></div>
+      <div class="wrap outro__in">
+        <p class="outro__kicker">node + neko</p>
+        <h2>Go to sleep.<br /><span class="hl">She's on watch.</span></h2>
+        <div class="outro__cta">
+          <a class="btn btn--primary" href="#start">Get started</a>
+          <a class="btn btn--ghost" href="https://github.com/nyandaryn/nodeko"><svg width="16" height="16"><use href="#i-github" /></svg>Star on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="brand" href="#top"><svg width="24" height="24" aria-hidden="true"><use href="#logo" /></svg><span>node<b>ko</b></span></a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/nyandaryn/nodeko">GitHub</a>
+        <a href="https://github.com/nyandaryn/nodeko#readme">Docs</a>
+        <a href="https://github.com/nyandaryn/nodeko/issues">Issues</a>
+        <a href="https://github.com/nyandaryn/nodeko/blob/main/LICENSE">MIT License</a>
+      </nav>
+      <p>© nyandaryn</p>
+    </div>
+  </footer>
+</body>
+</html>
