@@ -1,0 +1,23 @@
+# nodeko
+
+> Open-source (MIT), self-hosted monitoring for Linux servers and the services running on them — systemd units, Docker containers and pm2 processes — drawn as a tech tree. One small hub (Bun + SQLite), read-only agents over an end-to-end encrypted channel, uptime checks, Telegram alerts, and an MCP server so AI agents can read and configure it.
+
+nodeko replaces running Uptime Kuma and Beszel side by side: HTTP(S)/TCP uptime checks and host metrics, plus a per-service view (state, restarts, version, git commit, last errors). The web UI is currently in Russian; the API, MCP tool descriptions and docs are in English.
+
+## Docs
+
+- [Website](https://nyandaryn.github.io/nodeko/): overview, features, security, quick start, FAQ
+- [README](https://github.com/nyandaryn/nodeko#readme): installation, configuration, admin CLI, development
+- [REST API contract](https://github.com/nyandaryn/nodeko/blob/main/src/shared/api.ts): every endpoint of the hub API
+- [Secure channel](https://github.com/nyandaryn/nodeko/blob/main/src/shared/secure.ts): Ed25519 handshake, X25519, HKDF, AES-256-GCM frames
+
+## Quick start
+
+- Hub: Linux with systemd, Bun >= 1.4, reverse proxy with WebSocket support pointing at 127.0.0.1:4170
+- Agents: one-line installer from the hub UI (Settings → Servers → Add server), self-contained binaries for linux-x64 and linux-arm64
+- AI agents: `claude mcp add --transport http nodeko https://<your-hub>/mcp --header "Authorization: Bearer <token>"`
+
+## Optional
+
+- [Source code](https://github.com/nyandaryn/nodeko)
+- [License (MIT)](https://github.com/nyandaryn/nodeko/blob/main/LICENSE)

@@ -14,6 +14,8 @@ A small, opinionated replacement for *Uptime Kuma + Beszel*, built for one human
 [![MCP](https://img.shields.io/badge/MCP-ready-8a63d2)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3f8cf0.svg)](LICENSE)
 
+**[Website](https://nyandaryn.github.io/nodeko/)** · [Quick start](#quick-start) · [Security](#security)
+
 </div>
 
 <p align="center">

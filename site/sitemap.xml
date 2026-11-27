@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nyandaryn.github.io/nodeko/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-tech-tree.webp</image:loc></image:image>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-service-details.webp</image:loc></image:image>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-server-metrics.webp</image:loc></image:image>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-uptime-checks.webp</image:loc></image:image>
+    <image:image><image:loc>https://nyandaryn.github.io/nodeko/img/nodeko-mascot.webp</image:loc></image:image>
+  </url>
+</urlset>

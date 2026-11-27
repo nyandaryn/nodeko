@@ -3,31 +3,240 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>nodeko — your servers, drawn as a tech tree</title>
-  <meta name="description" content="Self-hosted monitoring for your servers and the services running on them, drawn as a tech tree. End-to-end encrypted agents, uptime checks, Telegram alerts and an MCP server for your AI agent." />
+  <title>nodeko — Self-Hosted Server Monitoring, Drawn as a Tech Tree</title>
+  <meta name="description" content="Open-source, self-hosted monitoring for Linux servers and their systemd, Docker and pm2 services: uptime checks, metrics, Telegram alerts and MCP for AI agents." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="nyandaryn" />
+  <meta name="application-name" content="nodeko" />
   <meta name="theme-color" content="#080b11" />
   <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://nyandaryn.github.io/nodeko/" />
+  <link rel="sitemap" type="application/xml" href="https://nyandaryn.github.io/nodeko/sitemap.xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="nodeko" />
-  <meta property="og:title" content="nodeko — your servers, drawn as a tech tree" />
-  <meta property="og:description" content="Self-hosted monitoring for servers and services: systemd, Docker, pm2, uptime checks, Telegram alerts and an MCP server for your AI agent." />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://nyandaryn.github.io/nodeko/" />
-  <meta property="og:image" content="https://nyandaryn.github.io/nodeko/img/og.jpg" />
+  <meta property="og:title" content="nodeko — Self-Hosted Server Monitoring, Drawn as a Tech Tree" />
+  <meta property="og:description" content="Monitor Linux servers and the systemd, Docker and pm2 services on them from one canvas. Uptime checks, Telegram alerts, E2E-encrypted agents and an MCP server for AI agents." />
+  <meta property="og:image" content="https://nyandaryn.github.io/nodeko/img/nodeko-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Nodeko, the cat-girl mascot, lying on a server rack next to a glowing status tree" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://nyandaryn.github.io/nodeko/" />
+  <meta name="twitter:title" content="nodeko — Self-Hosted Server Monitoring, Drawn as a Tech Tree" />
+  <meta name="twitter:description" content="Monitor Linux servers and their systemd, Docker and pm2 services from one canvas. Uptime checks, Telegram alerts and an MCP server for AI agents." />
+  <meta name="twitter:image" content="https://nyandaryn.github.io/nodeko/img/nodeko-og.jpg" />
+  <meta name="twitter:image:alt" content="Nodeko, the cat-girl mascot, lying on a server rack next to a glowing status tree" />
 
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nyandaryn.github.io/nodeko/#website",
+      "url": "https://nyandaryn.github.io/nodeko/",
+      "name": "nodeko",
+      "description": "Open-source, self-hosted monitoring for Linux servers and their systemd, Docker and pm2 services: uptime checks, metrics, Telegram alerts and MCP for AI agents.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://nyandaryn.github.io/nodeko/#author"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nyandaryn.github.io/nodeko/#webpage",
+      "url": "https://nyandaryn.github.io/nodeko/",
+      "name": "nodeko — Self-Hosted Server Monitoring, Drawn as a Tech Tree",
+      "description": "Open-source, self-hosted monitoring for Linux servers and their systemd, Docker and pm2 services: uptime checks, metrics, Telegram alerts and MCP for AI agents.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nyandaryn.github.io/nodeko/#website"
+      },
+      "about": {
+        "@id": "https://nyandaryn.github.io/nodeko/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://nyandaryn.github.io/nodeko/img/nodeko-og.jpg",
+        "width": 1280,
+        "height": 640
+      },
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://nyandaryn.github.io/nodeko/#software",
+      "name": "nodeko",
+      "description": "Open-source, self-hosted monitoring for Linux servers and their systemd, Docker and pm2 services: uptime checks, metrics, Telegram alerts and MCP for AI agents.",
+      "url": "https://nyandaryn.github.io/nodeko/",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Server monitoring",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://github.com/nyandaryn/nodeko",
+      "installUrl": "https://nyandaryn.github.io/nodeko/#start",
+      "softwareRequirements": "Linux with systemd; Bun 1.4 or newer for the hub",
+      "featureList": [
+        "Tech-tree view of servers, service groups and services",
+        "Zero-config discovery of systemd (system and user) units, Docker containers and pm2 processes",
+        "Host metrics: CPU, load, RAM, swap, filesystems, disk I/O, network, internet latency",
+        "Metric history rolled up automatically for up to 400 days",
+        "HTTP(S) and TCP uptime checks with keyword and TLS certificate expiry checks",
+        "Error capture from the systemd journal with hourly histograms",
+        "Telegram alerts with debouncing",
+        "MCP server with 17 tools and a REST API for AI agents",
+        "Versioned markdown knowledge base for infrastructure, with secret detection",
+        "End-to-end encrypted, mutually authenticated agent channel",
+        "Passkey (WebAuthn) and argon2id password login"
+      ],
+      "screenshot": [
+        {
+          "@type": "ImageObject",
+          "url": "https://nyandaryn.github.io/nodeko/img/nodeko-tech-tree.webp",
+          "caption": "nodeko tech tree: servers with grouped services and their health"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://nyandaryn.github.io/nodeko/img/nodeko-service-details.webp",
+          "caption": "nodeko service details: uptime, resources, checks, version and commit"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://nyandaryn.github.io/nodeko/img/nodeko-server-metrics.webp",
+          "caption": "nodeko server metrics: CPU, memory, disks, network and latency history"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://nyandaryn.github.io/nodeko/img/nodeko-uptime-checks.webp",
+          "caption": "nodeko uptime checks: HTTP and TCP checks with heartbeat bars"
+        }
+      ],
+      "image": "https://nyandaryn.github.io/nodeko/img/nodeko-og.jpg",
+      "author": {
+        "@id": "https://nyandaryn.github.io/nodeko/#author"
+      },
+      "sameAs": [
+        "https://github.com/nyandaryn/nodeko"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://nyandaryn.github.io/nodeko/#source",
+      "name": "nodeko",
+      "codeRepository": "https://github.com/nyandaryn/nodeko",
+      "programmingLanguage": "TypeScript",
+      "runtimePlatform": "Bun",
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {
+        "@id": "https://nyandaryn.github.io/nodeko/#software"
+      },
+      "author": {
+        "@id": "https://nyandaryn.github.io/nodeko/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nyandaryn.github.io/nodeko/#author",
+      "name": "nyandaryn",
+      "url": "https://github.com/nyandaryn"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nyandaryn.github.io/nodeko/#faq",
+      "isPartOf": {
+        "@id": "https://nyandaryn.github.io/nodeko/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is nodeko?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "nodeko is an open-source, self-hosted monitoring tool for Linux servers and the services running on them. A small hub collects snapshots from lightweight agents and shows every server, systemd unit, Docker container and pm2 process on one canvas — a tech tree — with charts, logs, uptime checks and alerts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is nodeko an alternative to Uptime Kuma and Beszel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It was built to replace running Uptime Kuma and Beszel side by side: HTTP(S) and TCP uptime checks with heartbeat bars, host metrics with long history, and on top of that a per-service view — which unit on which server crashed, what version and commit it was running, and its last errors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can nodeko monitor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Host CPU, load, RAM, swap, every real filesystem, disk I/O, network and internet latency; systemd system and user units, Docker containers and pm2 processes (state, uptime, restarts, CPU/RAM, ports, version, git commit); HTTP(S) endpoints with status codes, keywords and TLS certificate expiry; TCP ports; and error lines from the systemd journal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do AI agents work with nodeko?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hub has a built-in MCP server (Streamable HTTP) with 17 tools and a REST API. An agent such as Claude Code can read the overview, metrics, logs and events, configure checks and thresholds, and keep the infrastructure knowledge base up to date. Tokens are scoped read or admin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does nodeko send alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, to Telegram: server offline, service down, failed checks, CPU/RAM/disk thresholds, recovery and expiring TLS certificates. Down alerts are debounced so a quick restart doesn't page you, and each kind of alert can be switched off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to expose nodeko to the internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is designed for that. Agents talk to the hub over a mutually authenticated, end-to-end encrypted channel (Ed25519, X25519, HKDF, AES-256-GCM) and pin the hub's key; agents are read-only and never execute commands from the hub; the web UI uses argon2id passwords, passkeys, strict cookies and a strict CSP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need to run nodeko?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the hub: a Linux box with systemd, Bun 1.4 or newer and a reverse proxy with WebSocket support (Caddy, nginx or a Cloudflare Tunnel). Agents are self-contained binaries for linux-x64 and linux-arm64 and run as an unprivileged systemd user unit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is nodeko free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. nodeko is free and open source under the MIT license. There is no cloud service and no account: the hub, the database and all your data stay on your own servers."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preload" as="image" href="img/mascot.webp" />
+  <link rel="preload" as="image" href="img/nodeko-mascot.webp" />
   <script>document.documentElement.classList.add("js")</script>
   <script src="main.js" defer></script>
 </head>
@@ -93,6 +302,7 @@
             <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow" /></svg>
           </a>
           <h1 class="hero__title">
+            <span class="hero__kicker">Self-hosted server &amp; service monitoring</span>
             Your servers,<br />drawn as a <span class="hl">tech&nbsp;tree</span>.
           </h1>
           <p class="hero__lead">
@@ -126,7 +336,7 @@
         </div>
 
         <figure class="hero__mascot" aria-hidden="true">
-          <img src="img/mascot.webp" width="581" height="1000" alt="" />
+          <img src="img/nodeko-mascot.webp" width="581" height="1000" alt="" />
         </figure>
       </div>
 
@@ -186,11 +396,11 @@
                 Groups come from name prefixes — <code>shop-api</code>, <code>shop-web</code> → <code>shop</code> — or are set by hand.
                 Pan, zoom, minimap, <kbd>Ctrl</kbd> <kbd>K</kbd> search, “problems only”.</p>
             </div>
-            <div class="card__shot"><img src="img/tree.webp" width="1600" height="1000" loading="lazy" alt="The nodeko tech tree: servers with grouped services, one group highlighted as a problem" /></div>
+            <div class="card__shot"><img src="img/nodeko-tech-tree.webp" width="1600" height="1000" loading="lazy" alt="The nodeko tech tree: servers with grouped services, one group highlighted as a problem" /></div>
           </article>
 
           <article class="card reveal">
-            <h3>Discovery, zero config</h3>
+            <h3>systemd, Docker and pm2 — zero config</h3>
             <p>The agent finds services on its own and reports state, uptime, restarts, CPU/RAM, ports, version, git commit, runtime and command.</p>
             <ul class="chips">
               <li>systemd</li><li>systemd --user</li><li>Docker</li><li>pm2</li>
@@ -198,21 +408,21 @@
           </article>
 
           <article class="card reveal">
-            <h3>Uptime checks</h3>
+            <h3>HTTP, TCP and TLS uptime checks</h3>
             <p>HTTP(S) with status codes, keywords and TLS expiry; TCP. Run from the hub <em>or from inside any server</em>, so <code>http://127.0.0.1:…</code> just works.</p>
             <div class="beats" data-beats aria-hidden="true"></div>
             <div class="beats__meta"><span>shop-api /health</span><span>99.94% · 38 ms</span></div>
           </article>
 
           <article class="card reveal">
-            <h3>Host metrics</h3>
+            <h3>Server metrics with long history</h3>
             <p>CPU, load, RAM, swap, every real filesystem, disk I/O, network, internet latency.</p>
             <svg class="spark" data-spark viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
             <p class="small">raw 48 h → 1-min for 30 d → 15-min for 400 d. All configurable.</p>
           </article>
 
           <article class="card reveal">
-            <h3>Errors, caught</h3>
+            <h3>Error logs, caught</h3>
             <p>New journal lines that look like errors are collected per service, with an hourly histogram.</p>
             <div class="hist" data-hist aria-hidden="true"></div>
             <pre class="logline"><span class="t">03:12</span> <span class="e">ECONNREFUSED 127.0.0.1:6379</span></pre>
@@ -265,10 +475,10 @@
           <div class="browser">
             <div class="browser__bar"><i></i><i></i><i></i><span>nodeko.example.com</span></div>
             <div class="browser__view">
-              <img data-shot-img="tree" src="img/tree.webp" width="1600" height="1000" loading="lazy" alt="Tech tree: servers are roots, services hang off them, grouped automatically" />
-              <img data-shot-img="service" src="img/service.webp" width="1600" height="1000" loading="lazy" alt="Service details: uptime, resources, checks, version and commit" hidden />
-              <img data-shot-img="server" src="img/server.webp" width="1600" height="1000" loading="lazy" alt="Server history: CPU, memory, disks, network, latency" hidden />
-              <img data-shot-img="checks" src="img/checks.webp" width="1600" height="1000" loading="lazy" alt="HTTP and TCP checks with heartbeat bars, uptime and latency" hidden />
+              <img data-shot-img="tree" src="img/nodeko-tech-tree.webp" width="1600" height="1000" loading="lazy" alt="Tech tree: servers are roots, services hang off them, grouped automatically" />
+              <img data-shot-img="service" src="img/nodeko-service-details.webp" width="1600" height="1000" loading="lazy" alt="Service details: uptime, resources, checks, version and commit" hidden />
+              <img data-shot-img="server" src="img/nodeko-server-metrics.webp" width="1600" height="1000" loading="lazy" alt="Server history: CPU, memory, disks, network, latency" hidden />
+              <img data-shot-img="checks" src="img/nodeko-uptime-checks.webp" width="1600" height="1000" loading="lazy" alt="HTTP and TCP checks with heartbeat bars, uptime and latency" hidden />
             </div>
           </div>
           <p class="shots__cap" data-shot-cap>Servers are roots, services hang off them, grouped automatically.</p>
@@ -478,9 +688,53 @@ bun run admin user:create admin --generate               <span class="c-mute"># 
       </div>
     </section>
 
+    <!-- ============ FAQ ============ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="eyebrow"><i class="dot pend"></i>FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+        </header>
+        <div class="faq">
+          <div class="qa reveal">
+            <h3>What is nodeko?</h3>
+            <p>nodeko is an open-source, self-hosted monitoring tool for Linux servers and the services running on them. A small hub collects snapshots from lightweight agents and shows every server, systemd unit, Docker container and pm2 process on one canvas — a tech tree — with charts, logs, uptime checks and alerts.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Is nodeko an alternative to Uptime Kuma and Beszel?</h3>
+            <p>Yes. It was built to replace running Uptime Kuma and Beszel side by side: HTTP(S) and TCP uptime checks with heartbeat bars, host metrics with long history, and on top of that a per-service view — which unit on which server crashed, what version and commit it was running, and its last errors.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>What can nodeko monitor?</h3>
+            <p>Host CPU, load, RAM, swap, every real filesystem, disk I/O, network and internet latency; systemd system and user units, Docker containers and pm2 processes (state, uptime, restarts, CPU/RAM, ports, version, git commit); HTTP(S) endpoints with status codes, keywords and TLS certificate expiry; TCP ports; and error lines from the systemd journal.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>How do AI agents work with nodeko?</h3>
+            <p>The hub has a built-in MCP server (Streamable HTTP) with 17 tools and a REST API. An agent such as Claude Code can read the overview, metrics, logs and events, configure checks and thresholds, and keep the infrastructure knowledge base up to date. Tokens are scoped read or admin.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Does nodeko send alerts?</h3>
+            <p>Yes, to Telegram: server offline, service down, failed checks, CPU/RAM/disk thresholds, recovery and expiring TLS certificates. Down alerts are debounced so a quick restart doesn&#x27;t page you, and each kind of alert can be switched off.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Is it safe to expose nodeko to the internet?</h3>
+            <p>It is designed for that. Agents talk to the hub over a mutually authenticated, end-to-end encrypted channel (Ed25519, X25519, HKDF, AES-256-GCM) and pin the hub&#x27;s key; agents are read-only and never execute commands from the hub; the web UI uses argon2id passwords, passkeys, strict cookies and a strict CSP.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>What do I need to run nodeko?</h3>
+            <p>For the hub: a Linux box with systemd, Bun 1.4 or newer and a reverse proxy with WebSocket support (Caddy, nginx or a Cloudflare Tunnel). Agents are self-contained binaries for linux-x64 and linux-arm64 and run as an unprivileged systemd user unit.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Is nodeko free?</h3>
+            <p>Yes. nodeko is free and open source under the MIT license. There is no cloud service and no account: the hub, the database and all your data stay on your own servers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ OUTRO ============ -->
     <section class="outro" aria-label="Get started">
-      <div class="outro__img" aria-hidden="true"><img src="img/banner.webp" width="1280" height="640" loading="lazy" alt="" /></div>
+      <div class="outro__img" aria-hidden="true"><img src="img/nodeko-banner.webp" width="1280" height="640" loading="lazy" alt="" /></div>
       <div class="wrap outro__in">
         <p class="outro__kicker">node + neko</p>
         <h2>Go to sleep.<br /><span class="hl">She's on watch.</span></h2>
@@ -498,6 +752,7 @@ bun run admin user:create admin --generate               <span class="c-mute"># 
       <nav aria-label="Footer">
         <a href="https://github.com/nyandaryn/nodeko">GitHub</a>
         <a href="https://github.com/nyandaryn/nodeko#readme">Docs</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/nyandaryn/nodeko/issues">Issues</a>
         <a href="https://github.com/nyandaryn/nodeko/blob/main/LICENSE">MIT License</a>
       </nav>
